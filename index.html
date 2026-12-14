@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -16,7 +16,6 @@
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#top" class="nav-mark" aria-label="Back to top">ES</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links" id="nav-links">
         <a href="#about">About</a>
@@ -32,7 +31,6 @@
 
     <section class="hero container">
       <div class="hero-text">
-        <p class="eyebrow fade"><span class="dot" aria-hidden="true"></span>Open to roles and freelance work</p>
         <h1><span class="line"><span>Edrean</span></span><span class="line"><span>Supremo</span></span></h1>
         <p class="role fade" style="--d:1">Computer Engineering student. Full-stack and embedded developer, video editor.</p>
         <p class="lead fade" style="--d:2">I design and build software and hardware: Laravel and Node back ends, ESP32 and AVR firmware, and control systems using LQR and Kalman filtering. I also edit video and motion graphics for clients.</p>
@@ -44,15 +42,7 @@
       <figure class="photo hero-photo fade" style="--d:2">
         <div class="frame"><img src="images/portrait.jpg" alt="Portrait of Edrean Supremo"></div>
       </figure>
-      <div class="scroll-cue fade" style="--d:4" aria-hidden="true"><i></i>Scroll</div>
     </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Full-stack development</span><span>Embedded systems</span><span>Video editing</span><span>Motion graphics</span><span>Control systems</span><span>UI design</span>
-        <span>Full-stack development</span><span>Embedded systems</span><span>Video editing</span><span>Motion graphics</span><span>Control systems</span><span>UI design</span>
-      </div>
-    </div>
 
     <section class="section container" id="about">
       <h2 class="section-title" data-reveal><span class="num">01</span>About</h2>
@@ -200,6 +190,17 @@
             <p class="meta">Walkthrough · Voiceover · 0:51 · 9:16</p>
           </div>
         </article>
+        <article data-reveal class="card video-card" data-video="videos/trustedreviews-shorts.mp4">
+          <div class="video-thumb">
+            <img src="images/video-trustedreviews.jpg" alt="Exploded 3D view of a Garmin watch from the TrustedReviews short" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>TrustedReviews: Garmin Enduro</h3>
+            <p>Review short with a 3D exploded-view watch animation, spec callouts and clean animated type cut over hands-on footage.</p>
+            <p class="meta">Shorts · Motion graphics · 1:24 · 9:16</p>
+          </div>
+        </article>
         <article data-reveal class="card video-card" data-video="videos/edit-bridges.mp4">
           <div class="video-thumb">
             <img src="images/video-bridges.jpg" alt="Frame from a talking-head promo with animated captions" loading="lazy">
@@ -209,6 +210,17 @@
             <h3>Creator promo</h3>
             <p>Talking-head promo with kinetic captions, keyword highlights, icon overlays and cut-out text transitions.</p>
             <p class="meta">Short-form · 0:37 · 9:16</p>
+          </div>
+        </article>
+        <article data-reveal class="card video-card" data-video="videos/insect-sound-detector.mp4" data-shape="landscape">
+          <div class="video-thumb">
+            <img src="images/video-insect.jpg" alt="Title card from the Insect Sound Detector reel" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>Insect Sound Detector</h3>
+            <p>Product reel for an insect sound detection app: glowing waveforms, kinetic typography and 3D-tilted UI panels that walk through how it identifies each insect.</p>
+            <p class="meta">Product reel · Motion graphics · 1:00 · 16:9</p>
           </div>
         </article>
         <article data-reveal class="card video-card" data-video="videos/serial-transmission-walkthrough.mp4" data-shape="landscape">
@@ -231,17 +243,6 @@
             <h3>Trade Like Nick: Options</h3>
             <p>Long-form finance episode for a client, cut with stock b-roll and bold two-tone animated captions.</p>
             <p class="meta">Client · YouTube · 3:29 · 16:9</p>
-          </div>
-        </article>
-        <article data-reveal class="card video-card" data-video="videos/insect-sound-detector.mp4" data-shape="landscape">
-          <div class="video-thumb">
-            <img src="images/video-insect.jpg" alt="Title card from the Insect Sound Detector reel" loading="lazy">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          </div>
-          <div class="card-body">
-            <h3>Insect Sound Detector</h3>
-            <p>Product reel for an insect sound detection app: glowing waveforms, kinetic typography and 3D-tilted UI panels that walk through how it identifies each insect.</p>
-            <p class="meta">Product reel · Motion graphics · 1:00 · 16:9</p>
           </div>
         </article>
         <article data-reveal class="card video-card" data-video="videos/boombox-showreel.mp4" data-shape="landscape">
@@ -368,6 +369,6 @@
     <div class="modal-body"><h3 id="vm-title"></h3></div>
   </dialog>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

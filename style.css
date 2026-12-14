@@ -39,7 +39,7 @@ h3 { font-size: var(--fs-base); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .container { width: min(var(--max), 100% - 2 * var(--s4)); margin-inline: auto; }
-.meta, time, .eyebrow, .num { font: 400 .78rem/1.4 "IBM Plex Mono", monospace; color: var(--text-3); letter-spacing: .02em; }
+.meta, time, .num { font: 400 .78rem/1.4 "IBM Plex Mono", monospace; color: var(--text-3); letter-spacing: .02em; }
 .lead { font-size: var(--fs-lg); color: var(--text-2); max-width: 58ch; }
 
 /* Scroll progress */
@@ -79,8 +79,7 @@ h3 { font-size: var(--fs-base); }
 }
 .nav.scrolled { border-color: var(--line); }
 .nav.hide { transform: translateY(-100%); }
-.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-.nav-mark { font: 500 .85rem "IBM Plex Mono", monospace; text-decoration: none; letter-spacing: .04em; }
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: flex-end; }
 .nav-links { display: flex; gap: var(--s4); font-size: var(--fs-sm); }
 .nav-links a { position: relative; text-decoration: none; color: var(--text-2); padding: 4px 0; transition: color .2s; }
 .nav-links a::after {
@@ -113,32 +112,11 @@ h3 { font-size: var(--fs-base); }
   display: grid; grid-template-columns: 1fr 360px; gap: var(--s5) var(--s6); align-items: end; align-content: end;
   padding: calc(var(--nav-h) + var(--s6)) 0 var(--s5);
 }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: var(--s3); color: var(--text-2); }
-.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: pulse 2s infinite; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(11,11,12,.4); } 50% { box-shadow: 0 0 0 6px rgba(11,11,12,0); } }
 h1 { font-size: var(--fs-h1); letter-spacing: -0.045em; line-height: .95; font-weight: 600; }
 h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
 h1 .line > span { display: inline-block; }
 .role { font-size: clamp(1.15rem, 2vw, 1.4rem); margin: var(--s4) 0 var(--s2); max-width: 32ch; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s4); }
-.scroll-cue {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px;
-  font: 400 .75rem "IBM Plex Mono", monospace; color: var(--text-3); text-transform: uppercase; letter-spacing: .12em;
-}
-.scroll-cue i { position: relative; width: 1px; height: 40px; background: var(--line); overflow: hidden; }
-.scroll-cue i::after { content: ""; position: absolute; inset: 0; background: var(--ink); animation: drip 2s var(--ease) infinite; }
-@keyframes drip { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-
-/* Marquee */
-.marquee {
-  overflow: hidden; padding: 18px 0;
-  background: var(--ink); color: var(--paper);
-}
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee span { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 500; letter-spacing: -0.01em; padding-right: 48px; white-space: nowrap; }
-.marquee span::after { content: "✦"; margin-left: 48px; font-size: .7em; vertical-align: middle; opacity: .5; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Sections: numbered title in a fixed left column, content on the right */
 .section {
@@ -336,7 +314,6 @@ h1 .line > span { display: inline-block; }
   .hero-photo .frame { border-radius: 50%; }
   .hero-photo img { aspect-ratio: 1; transform: scale(1.8); transform-origin: 52% 0; }
   .hero-photo:hover img { transform: scale(1.8); }
-  .scroll-cue { display: none; }
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 280px; }
   .card-grid { grid-template-columns: 1fr; }

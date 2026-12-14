@@ -3,9 +3,45 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 $('#year').textContent = new Date().getFullYear();
 
-// Nav: border on scroll + mobile toggle
-const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+// Hero intro plays once the page has painted
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+
+// Nav border, hide-on-scroll-down, progress bar, timeline draw: one rAF-throttled scroll handler
+const nav = $('#nav'), progress = $('#progress'), cv = $('.cv');
+let lastY = 0, ticking = false;
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('scrolled', y > 10);
+  nav.classList.toggle('hide', y > lastY && y > 400 && !links.classList.contains('open'));
+  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  const r = cv.getBoundingClientRect();
+  cv.style.setProperty('--drawn', Math.min(1, Math.max(0, (innerHeight * .75 - r.top) / r.height)));
+  lastY = y; ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+// Scroll reveals, staggered within each grid
+$$('.card-grid, .video-grid, .cv, .facts').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i % 4)));
+const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+}), { rootMargin: '0px 0px -10% 0px' });
+$$('[data-reveal]').forEach(el => reveal.observe(el));
+
+// Count-up stats
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const counter = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  counter.unobserve(e.target);
+  const el = e.target, end = +el.dataset.count, suffix = el.textContent.replace(/\d+/, '');
+  if (reduce) return;
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 1400);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => counter.observe(el));
 const toggle = $('#nav-toggle'), links = $('#nav-links');
 toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', links.classList.toggle('open')));
 $$('a', links).forEach(a => a.addEventListener('click', () => links.classList.remove('open')));

@@ -4,16 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edrean Supremo · Computer Engineer</title>
-  <meta name="description" content="Edrean Supremo, Computer Engineering student. Full-stack and embedded systems development, control systems, and video editing.">
+  <meta name="description" content="Edrean Supremo, Computer Engineering student. Full-stack and embedded systems development, control systems, and video editing and motion graphics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
+      <a href="#top" class="nav-mark" aria-label="Back to top">ES</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links" id="nav-links">
         <a href="#about">About</a>
@@ -29,47 +32,56 @@
 
     <section class="hero container">
       <div class="hero-text">
-        <h1>Edrean Supremo</h1>
-        <p class="role">Computer Engineering student. Full-stack and embedded systems developer.</p>
-        <p class="lead">I design and build software and hardware: Laravel and Node back ends, ESP32 and AVR firmware, and control systems using LQR and Kalman filtering. I also edit video for clients.</p>
-        <div class="actions">
-          <a href="#projects" class="btn btn-primary">See projects</a>
-          <a href="mailto:edrean.supremo@gmail.com" class="btn">Get in touch</a>
+        <p class="eyebrow fade"><span class="dot" aria-hidden="true"></span>Open to roles and freelance work</p>
+        <h1><span class="line"><span>Edrean</span></span><span class="line"><span>Supremo</span></span></h1>
+        <p class="role fade" style="--d:1">Computer Engineering student. Full-stack and embedded developer, video editor.</p>
+        <p class="lead fade" style="--d:2">I design and build software and hardware: Laravel and Node back ends, ESP32 and AVR firmware, and control systems using LQR and Kalman filtering. I also edit video and motion graphics for clients.</p>
+        <div class="actions fade" style="--d:3">
+          <a href="#projects" class="btn btn-primary">See projects <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#video" class="btn">Watch my edits</a>
         </div>
       </div>
-      <figure class="photo hero-photo">
-        <img src="images/portrait.jpg" alt="Portrait of Edrean Supremo">
+      <figure class="photo hero-photo fade" style="--d:2">
+        <div class="frame"><img src="images/portrait.jpg" alt="Portrait of Edrean Supremo"></div>
       </figure>
+      <div class="scroll-cue fade" style="--d:4" aria-hidden="true"><i></i>Scroll</div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Full-stack development</span><span>Embedded systems</span><span>Video editing</span><span>Motion graphics</span><span>Control systems</span><span>UI design</span>
+        <span>Full-stack development</span><span>Embedded systems</span><span>Video editing</span><span>Motion graphics</span><span>Control systems</span><span>UI design</span>
+      </div>
+    </div>
+
     <section class="section container" id="about">
-      <h2 class="section-title">About</h2>
-      <div class="about-grid">
-        <figure class="photo about-photo">
-          <img src="images/about-portrait.jpg" alt="Edrean Supremo speaking at a student workshop">
+      <h2 class="section-title" data-reveal><span class="num">01</span>About</h2>
+      <div class="about-grid" data-reveal>
+        <figure class="photo about-photo" data-reveal="clip">
+          <div class="frame"><img src="images/about-portrait.jpg" alt="Edrean Supremo speaking at a student workshop"></div>
           <figcaption>Leading a student workshop</figcaption>
         </figure>
         <div class="prose">
           <p>I'm a Computer Engineering student who works across the stack, from Verilog and microcontroller firmware to web platforms used by real clients. Recent work includes the backend for KlasEco, a smart classroom system built as a thesis at the University of Bohol, and balancing robots driven by LQR controllers.</p>
           <p>I've given talks on basic electronics and on building portfolios, and I compete in hackathons and programming contests.</p>
           <dl class="facts">
-            <div><dt>20+</dt><dd>Projects built</dd></div>
-            <div><dt>40+</dt><dd>Certifications and awards</dd></div>
-            <div><dt>3</dt><dd>Years of client work</dd></div>
-            <div><dt>5</dt><dd>Talks given</dd></div>
+            <div><dt data-count="20">20+</dt><dd>Projects built</dd></div>
+            <div><dt data-count="40">40+</dt><dd>Certifications and awards</dd></div>
+            <div><dt data-count="3">3</dt><dd>Years of client work</dd></div>
+            <div><dt data-count="5">5</dt><dd>Talks given</dd></div>
           </dl>
         </div>
       </div>
     </section>
 
     <section class="section container" id="skills">
-      <h2 class="section-title">Skills</h2>
-      <dl class="skills">
+      <h2 class="section-title" data-reveal><span class="num">02</span>Skills</h2>
+      <dl class="skills" data-reveal>
         <div><dt>Languages</dt><dd>JavaScript, Python, PHP, C/C++, Java, AVR Assembly</dd></div>
         <div><dt>Web & backend</dt><dd>React, Vue, Laravel, Node.js, Express, REST APIs, MySQL, PostgreSQL, Supabase</dd></div>
         <div><dt>Embedded</dt><dd>Arduino, ESP32, Raspberry Pi, FPGA/Verilog, signal processing</dd></div>
         <div><dt>Control & algorithms</dt><dd>LQR control, Kalman filtering, image processing, numerical methods</dd></div>
-        <div><dt>Video editing</dt><dd>Adobe Premiere Pro, short-form vertical edits (9:16), kinetic captions, beat-synced cutting, color grading, motion graphics, product walkthroughs</dd></div>
+        <div><dt>Video editing</dt><dd>Adobe Premiere Pro, short-form vertical edits (9:16), kinetic captions, beat-synced cutting, color grading, motion graphics, kinetic typography, product reels and walkthroughs</dd></div>
         <div><dt>Design</dt><dd>Graphic design, Figma</dd></div>
         <div><dt>Tools</dt><dd>Git, Linux, Docker, MATLAB</dd></div>
       </dl>
@@ -77,8 +89,8 @@
 
     <section class="section container" id="projects">
       <div class="section-head">
-        <h2 class="section-title">Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects">
+        <h2 class="section-title" data-reveal><span class="num">03</span>Projects</h2>
+        <div class="filters" data-reveal role="group" aria-label="Filter projects">
           <button class="filter active" data-filter="all" aria-pressed="true">All</button>
           <button class="filter" data-filter="web" aria-pressed="false">Web</button>
           <button class="filter" data-filter="embedded" aria-pressed="false">Embedded</button>
@@ -89,80 +101,80 @@
       </div>
 
       <div class="card-grid">
-        <article class="card project" data-link="https://klaseco.com/" data-category="web">
-          <img src="images/project-klaseco.png" alt="KlasEco" loading="lazy">
+        <article data-reveal class="card project" data-link="https://klaseco.com/" data-category="web">
+          <div class="card-media"><img src="images/project-klaseco.png" alt="KlasEco" loading="lazy"></div>
           <div class="card-body">
             <h3>KlasEco</h3>
             <p>Backend for a smart classroom system, built as a thesis project at the University of Bohol.</p>
             <p class="meta">Laravel · MySQL</p>
           </div>
         </article>
-        <article class="card project" data-link="https://urmcafe.com.au/kiosk/" data-category="web">
-          <img src="images/project-faithway.jpg" alt="Faithway Books Kiosk" loading="lazy">
+        <article data-reveal class="card project" data-link="https://urmcafe.com.au/kiosk/" data-category="web">
+          <div class="card-media"><img src="images/project-faithway.jpg" alt="Faithway Books Kiosk" loading="lazy"></div>
           <div class="card-body">
             <h3>Faithway Books Kiosk</h3>
             <p>Touch-screen book recommendation kiosk built for a client's library visitors.</p>
             <p class="meta">Laravel · MySQL · JavaScript</p>
           </div>
         </article>
-        <article class="card project" data-link="https://reanzoldyck007.github.io/soil-health-analyzer/" data-category="ml,web">
-          <img src="images/project-soil.png" alt="Soil Health Analyzer" loading="lazy">
+        <article data-reveal class="card project" data-link="https://reanzoldyck007.github.io/soil-health-analyzer/" data-category="ml,web">
+          <div class="card-media"><img src="images/project-soil.png" alt="Soil Health Analyzer" loading="lazy"></div>
           <div class="card-body">
             <h3>Soil Health Analyzer</h3>
             <p>Scores soil health from sample measurements and suggests how to improve it.</p>
             <p class="meta">Python · Machine learning · React</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/flowguard-pro" data-category="embedded">
-          <img src="images/project-flowguard.png" alt="FlowGuard" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/flowguard-pro" data-category="embedded">
+          <div class="card-media"><img src="images/project-flowguard.png" alt="FlowGuard" loading="lazy"></div>
           <div class="card-body">
             <h3>FlowGuard</h3>
             <p>Aquarium monitor that tracks water parameters in real time and sends alerts.</p>
             <p class="meta">ESP32 · IoT · Node.js</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/neon-dodge" data-category="gamedev,ml">
-          <img src="images/project-neondodge.png" alt="Neon Dodge" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/neon-dodge" data-category="gamedev,ml">
+          <div class="card-media"><img src="images/project-neondodge.png" alt="Neon Dodge" loading="lazy"></div>
           <div class="card-body">
             <h3>Neon Dodge</h3>
             <p>Arcade game controlled by hand gestures through a webcam.</p>
             <p class="meta">Python · Computer vision</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/image_processing" data-category="ml">
-          <img src="images/project-imageproc.png" alt="Image Processing Suite" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/image_processing" data-category="ml">
+          <div class="card-media"><img src="images/project-imageproc.png" alt="Image Processing Suite" loading="lazy"></div>
           <div class="card-body">
             <h3>Image Processing Suite</h3>
             <p>Desktop app for filtering, cropping, segmentation, thresholding and object detection.</p>
             <p class="meta">Python · OpenCV</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/lqr-kalman-ball-balancer" data-category="hardware,embedded">
-          <img src="images/project-ballbeam.jpg" alt="Ball and Beam Balance" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/lqr-kalman-ball-balancer" data-category="hardware,embedded">
+          <div class="card-media"><img src="images/project-ballbeam.jpg" alt="Ball and Beam Balance" loading="lazy"></div>
           <div class="card-body">
             <h3>Ball & Beam Balance</h3>
             <p>LQR controller with a Kalman filter. Settled fastest of any build in the class.</p>
             <p class="meta">Control systems · LQR · Kalman filter</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/self-balancing-robot-avr" data-category="hardware,embedded">
-          <img src="images/project-coinbot.jpg" alt="Coin Self-Balancing Robot" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/self-balancing-robot-avr" data-category="hardware,embedded">
+          <div class="card-media"><img src="images/project-coinbot.jpg" alt="Coin Self-Balancing Robot" loading="lazy"></div>
           <div class="card-body">
             <h3>Coin Self-Balancing Robot</h3>
             <p>Inverted pendulum robot on AVR. Balanced for over three minutes, the longest in the class.</p>
             <p class="meta">AVR · LQR · Kalman filter</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/digital_audio_equalizer" data-category="hardware">
-          <img src="images/project-audio.jpg" alt="Digital Audio Equalizer" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/digital_audio_equalizer" data-category="hardware">
+          <div class="card-media"><img src="images/project-audio.jpg" alt="Digital Audio Equalizer" loading="lazy"></div>
           <div class="card-body">
             <h3>Digital Audio Equalizer</h3>
             <p>Hardware and software equalizer with real-time control of each frequency band.</p>
             <p class="meta">Signal processing · Hardware</p>
           </div>
         </article>
-        <article class="card project" data-link="https://github.com/reanzoldyck007/numericalmethodsoftware" data-category="web">
-          <img src="images/project-numerical.png" alt="Numerical Methods Solver" loading="lazy">
+        <article data-reveal class="card project" data-link="https://github.com/reanzoldyck007/numericalmethodsoftware" data-category="web">
+          <div class="card-media"><img src="images/project-numerical.png" alt="Numerical Methods Solver" loading="lazy"></div>
           <div class="card-body">
             <h3>Numerical Methods Solver</h3>
             <p>Root finder using bisection, regula falsi, Newton-Raphson and secant methods.</p>
@@ -173,11 +185,11 @@
       <div class="show-more"><button class="btn" id="projects-toggle" aria-expanded="false" hidden></button></div>
     </section>
 
-    <section class="section container" id="video">
-      <h2 class="section-title">Video editing</h2>
+    <section class="section container dark" id="video">
+      <h2 class="section-title" data-reveal><span class="num">04</span>Video editing</h2>
       <!-- To add a video: put the .mp4 in videos/ and a poster in images/, then copy the article and change data-video, the img src, title and text. -->
       <div class="video-grid">
-        <article class="card video-card" data-video="videos/croptrends-walkthrough.mp4">
+        <article data-reveal class="card video-card" data-video="videos/croptrends-walkthrough.mp4">
           <div class="video-thumb">
             <img src="images/video-croptrends.jpg" alt="Frame from the CropTrends walkthrough" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -188,7 +200,7 @@
             <p class="meta">Walkthrough · Voiceover · 0:51 · 9:16</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/edit-bridges.mp4">
+        <article data-reveal class="card video-card" data-video="videos/edit-bridges.mp4">
           <div class="video-thumb">
             <img src="images/video-bridges.jpg" alt="Frame from a talking-head promo with animated captions" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -199,7 +211,7 @@
             <p class="meta">Short-form · 0:37 · 9:16</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/serial-transmission-walkthrough.mp4" data-shape="landscape">
+        <article data-reveal class="card video-card" data-video="videos/serial-transmission-walkthrough.mp4" data-shape="landscape">
           <div class="video-thumb">
             <img src="images/video-serial-transmission.jpg" alt="Frame from the serial transmission lab walkthrough" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -210,7 +222,7 @@
             <p class="meta">Walkthrough · Voiceover · 1:36 · 16:9</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/nick-0936.mp4" data-shape="landscape">
+        <article data-reveal class="card video-card" data-video="videos/nick-0936.mp4" data-shape="landscape">
           <div class="video-thumb">
             <img src="images/video-nick-0936.jpg" alt="Frame from Trade Like Nick: Options" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -221,7 +233,29 @@
             <p class="meta">Client · YouTube · 3:29 · 16:9</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/nick-0938.mp4" data-shape="landscape">
+        <article data-reveal class="card video-card" data-video="videos/insect-sound-detector.mp4" data-shape="landscape">
+          <div class="video-thumb">
+            <img src="images/video-insect.jpg" alt="Title card from the Insect Sound Detector reel" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>Insect Sound Detector</h3>
+            <p>Product reel for an insect sound detection app: glowing waveforms, kinetic typography and 3D-tilted UI panels that walk through how it identifies each insect.</p>
+            <p class="meta">Product reel · Motion graphics · 1:00 · 16:9</p>
+          </div>
+        </article>
+        <article data-reveal class="card video-card" data-video="videos/boombox-showreel.mp4" data-shape="landscape">
+          <div class="video-thumb">
+            <img src="images/video-boombox.jpg" alt="Title card from the BoomBox showreel" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>BoomBox showreel</h3>
+            <p>Launch reel for a sound booster web app: bold kinetic type, hard colour cuts and live spectrum visuals, cut to the beat.</p>
+            <p class="meta">Showreel · Motion graphics · 1:00 · 16:9</p>
+          </div>
+        </article>
+        <article data-reveal class="card video-card" data-video="videos/nick-0938.mp4" data-shape="landscape">
           <div class="video-thumb">
             <img src="images/video-nick-0938.jpg" alt="Frame from Trade Like Nick: Money management" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -232,7 +266,7 @@
             <p class="meta">Client · YouTube · 2:57 · 16:9</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/nick-0937.mp4" data-shape="landscape">
+        <article data-reveal class="card video-card" data-video="videos/nick-0937.mp4" data-shape="landscape">
           <div class="video-thumb">
             <img src="images/video-nick-0937.jpg" alt="Frame from Trade Like Nick: Indicators" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -243,7 +277,7 @@
             <p class="meta">Client · YouTube · 2:04 · 16:9</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/edit-onic.mp4">
+        <article data-reveal class="card video-card" data-video="videos/edit-onic.mp4">
           <div class="video-thumb">
             <img src="images/video-onic.jpg" alt="Frame from an ONIC esports hype edit" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -254,7 +288,7 @@
             <p class="meta">Fan edit · 0:37 · 9:16</p>
           </div>
         </article>
-        <article class="card video-card" data-video="videos/edit-highlight.mp4">
+        <article data-reveal class="card video-card" data-video="videos/edit-highlight.mp4">
           <div class="video-thumb">
             <img src="images/video-highlight.jpg" alt="Frame from a Mobile Legends gameplay highlight" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -270,32 +304,33 @@
     </section>
 
     <section class="section container" id="experience">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title" data-reveal><span class="num">05</span>Experience</h2>
       <ol class="cv">
-        <li><time>2026 – now</time><div><h3>Junior Full-Stack Developer</h3><p>Building and maintaining web applications.</p></div></li>
-        <li><time>Apr 2026</time><div><h3>ICpEP Regional Convention, C Programming Competition</h3><p>Competitor, Institute of Computer Engineers of the Philippines.</p></div></li>
-        <li><time>Nov 2025</time><div><h3>Philippine Startup Challenge X</h3><p>Pitched our startup at the regional round.</p></div></li>
-        <li><time>Nov 2025</time><div><h3>Backend Developer, KlasEco</h3><p>Led backend development for a smart classroom thesis project, University of Bohol.</p></div></li>
-        <li><time>Sep 2025</time><div><h3>Speaker, Basic Electronics</h3><p>Young Innovators Workshop.</p></div></li>
-        <li><time>Feb 2025</time><div><h3>Web Designer</h3><p>Responsive sites for client projects.</p></div></li>
-        <li><time>Jan 2025</time><div><h3>Video Editor and Graphic Designer</h3><p>Video and graphics for several clients.</p></div></li>
-        <li><time>Oct 2024</time><div><h3>AVR Assembly Language</h3><p>Training in low-level embedded programming.</p></div></li>
-        <li><time>Feb 2024</time><div><h3>Speaker, Portfolio Workshop</h3><p>Workshop on building portfolios for students and developers.</p></div></li>
-        <li><time>Dec 2022</time><div><h3>Basic C Programming</h3><p>Certificate course.</p></div></li>
+        <li data-reveal><time>2026 – now</time><div><h3>Junior Full-Stack Developer</h3><p>Building and maintaining web applications.</p></div></li>
+        <li data-reveal><time>Apr 2026</time><div><h3>ICpEP Regional Convention, C Programming Competition</h3><p>Competitor, Institute of Computer Engineers of the Philippines.</p></div></li>
+        <li data-reveal><time>Nov 2025</time><div><h3>Philippine Startup Challenge X</h3><p>Pitched our startup at the regional round.</p></div></li>
+        <li data-reveal><time>Nov 2025</time><div><h3>Backend Developer, KlasEco</h3><p>Led backend development for a smart classroom thesis project, University of Bohol.</p></div></li>
+        <li data-reveal><time>Sep 2025</time><div><h3>Speaker, Basic Electronics</h3><p>Young Innovators Workshop.</p></div></li>
+        <li data-reveal><time>Feb 2025</time><div><h3>Web Designer</h3><p>Responsive sites for client projects.</p></div></li>
+        <li data-reveal><time>Jan 2025</time><div><h3>Video Editor and Graphic Designer</h3><p>Video and graphics for several clients.</p></div></li>
+        <li data-reveal><time>Oct 2024</time><div><h3>AVR Assembly Language</h3><p>Training in low-level embedded programming.</p></div></li>
+        <li data-reveal><time>Feb 2024</time><div><h3>Speaker, Portfolio Workshop</h3><p>Workshop on building portfolios for students and developers.</p></div></li>
+        <li data-reveal><time>Dec 2022</time><div><h3>Basic C Programming</h3><p>Certificate course.</p></div></li>
       </ol>
     </section>
 
     <section class="section container" id="contact">
-      <h2 class="section-title">Contact</h2>
+      <h2 class="section-title" data-reveal><span class="num">06</span>Contact</h2>
       <div class="contact">
-        <p class="lead">I'm open to internships, junior roles and freelance work in web development, embedded systems and video editing. I usually reply within a day.</p>
-        <ul class="contact-list">
+        <p class="contact-big" data-reveal>Let's build something worth watching.</p>
+        <p class="lead" data-reveal>I'm open to internships, junior roles and freelance work in web development, embedded systems and video editing. I usually reply within a day.</p>
+        <ul class="contact-list" data-reveal>
           <li>
             <span class="contact-label">Email</span>
-            <span class="contact-value">edrean.supremo@gmail.com</span>
+            <span class="contact-value">edreansupremo12@gmail.com</span>
             <span class="contact-actions">
-              <button class="btn btn-sm" id="copy-email" data-email="edrean.supremo@gmail.com">Copy</button>
-              <a class="btn btn-sm btn-primary" href="mailto:edrean.supremo@gmail.com">Send email</a>
+              <button class="btn btn-sm" id="copy-email" data-email="edreansupremo12@gmail.com">Copy</button>
+              <a class="btn btn-sm btn-primary" href="mailto:edreansupremo12@gmail.com">Send email</a>
             </span>
           </li>
           <li>
@@ -333,6 +368,6 @@
     <div class="modal-body"><h3 id="vm-title"></h3></div>
   </dialog>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
